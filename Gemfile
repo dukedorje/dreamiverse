@@ -1,26 +1,30 @@
-ruby "2.2.3"
+ruby "3.0.6"
 source 'http://rubygems.org'
 
-gem 'rails', '~> 4.2'
+gem 'rails', '~> 7'
 # Bundle edge Rails instead:
 # gem 'rails', :git => 'git://github.com/rails/rails.git'
 
 # gem 'unicorn'
 gem 'puma'
 gem 'foreman'
-gem 'mysql2'
+# gem 'mysql2'
+gem 'pg'
 gem 'haml'
 
 # New asset pipeline
-
-gem 'sass-rails', '~> 4.0.3'
+gem 'sassc-rails'
+# gem 'sass-rails', '~> 6'
 gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.0.0'
+gem 'coffee-rails', '~> 5'
 
 # Asset stuff -- to be decided
 # gem 'jammit'
 # gem 'coffee-script'
 # gem 'barista'
+gem 'importmap-rails'
+gem 'turbo-rails'
+gem 'stimulus-rails'
 
 gem 'omniauth'
 gem 'omniauth-facebook'
@@ -47,8 +51,6 @@ gem 'jbuilder', '~> 2.0'
 # bundle exec rake doc:rails generates the API under doc/api.
 gem 'sdoc', '~> 0.4.0',          group: :doc
 
-# Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-gem 'spring',        group: :development
 
 # Use ActiveModel has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
@@ -59,12 +61,14 @@ gem 'spring',        group: :development
 # gem 'rgeo' - when we get into doing lots of geocoding / calculations.
 
 group :development do
+  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
+  gem 'spring'
+
   gem 'capistrano-rails', require: false
   gem 'rvm1-capistrano3', require: false
   gem 'capistrano-bundler', require: false
   gem 'capistrano3-puma', require: false
   gem 'better_errors'
-  gem 'quiet_assets'
   # gem 'letter_opener'
 end
 

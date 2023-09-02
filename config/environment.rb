@@ -1,16 +1,9 @@
-APP_VERSION = "theta b3.0"
+# Load the Rails application.
+require_relative "application"
 
-FB_PERMS = "publish_stream, publish_checkins, user_photos" # user_location, user_checkins, email
+# Initialize the Rails application.
 
 ENV['RECAPTCHA_PUBLIC_KEY']  = '6LcfLMISAAAAAFSBbUqJIT18uqIQdlqXnb1feFN5'
 ENV['RECAPTCHA_PRIVATE_KEY'] = '6LcfLMISAAAAANIq7MjfmzqNWZH_KS52xFfoXgui'
 
-# Load the rails application
-require File.expand_path('../application', __FILE__)
-
-# Initialize the rails application
 Rails.application.initialize!
-
-ActiveRecord::Base.include_root_in_json = false
-
-
