@@ -1,5 +1,4 @@
 
-puma:  bin/rails server
-memcache: memcached -v
-worker: bin/rake resque:work
+web: bundle exec puma -p $PORT
+worker: bundle exec rake resque:work
 # pubsub: faye or juggernaut
