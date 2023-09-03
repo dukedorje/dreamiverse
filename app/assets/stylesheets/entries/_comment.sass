@@ -43,10 +43,6 @@
         +bevel-light
         +button-light
 
-
-
-
-
 .dark .commentsPanel
   +panel-dark
   +shine-dark-alpha(28)
@@ -86,10 +82,6 @@
         +bevel-dark
         +button-dark
 
-
-
-
-
 // STRUCTURE
 .commentsPanel
   +round(12)
@@ -100,7 +92,6 @@
   .commentsHeader
     +bold
     +user-select
-
 
     .count
       +left
@@ -126,7 +117,7 @@
 
   .spinner
     height: 80px
-    
+
   .showAll
     +round(16)
     +center
@@ -179,9 +170,9 @@
           @extend .close-24-hover
           +alpha(100)
         &:active
-          @extend .close-24-active
+          // TODO!
+          @extend .close-24-active !optional
           +alpha(100)
-
 
       .user, .commentTime
         +left
@@ -199,14 +190,12 @@
         +font(14)
         padding: 0 6px
 
-
       .body
         +clear
         padding: 15px 18px 0 18px
         +wrap
         p
           margin-bottom: 16px
-
 
       ul
         +right
@@ -231,7 +220,6 @@
         line-height: 32px
         padding: 0 12px
         margin: 12px 0 0
-
 
   .newCommentWrap
     .newComment
@@ -289,21 +277,9 @@
           +cursor
           border: 1px solid transparent !important
 
-
-
-
-
 .matrix.stream .commentsPanel
   border: 0px solid transparent
   +round(0)
 
   .commentsHeader
     display: none
-
-
-
-
-
-
-
-
