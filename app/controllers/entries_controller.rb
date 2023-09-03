@@ -1,7 +1,7 @@
 class EntriesController < ApplicationController
-  before_filter :require_user, :only => [:new, :edit, :stream]
-  before_filter :query_username, :except => [:stream, :random]
-  before_filter :set_entry_mode
+  before_action :require_user, :only => [:new, :edit, :stream]
+  before_action :query_username, :except => [:stream, :random]
+  before_action :set_entry_mode
 
   def entry_list(entries_context=nil, filters=nil)
     entries_context ||= session[:entries_context]
