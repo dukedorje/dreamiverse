@@ -7,9 +7,9 @@ RSpec.describe ImageProfiles, :type => :model do
     @test_file = File.join(TEST_FILE_PATH, '1f004.png') # 64x64 PNG
 
     Image.profile(:test_profile) do |img, options|
-      img.minify # shrink 50%
+      img.resize '50%' # shrink 50%
     end
-    
+
     @image = build(:image)
     @image.intake_file(@test_file)
   end
@@ -29,7 +29,7 @@ RSpec.describe ImageProfiles, :type => :model do
       @image.generate_profile( :test_profile )
 
       img = @image.magick_image(:test_profile) # get the image, measure its size.
-      expect( img.columns ).to eq(32) # half of 64
+      expect( img.width ).to eq(32) # half of 64
     end
     it "caches the resized image file" do
       expect( File.file?(@image.file_path(:test_profile)) ).to eq(false)

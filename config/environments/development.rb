@@ -58,8 +58,10 @@ Rails.application.configure do
 
   # Suppress logger output for asset requests.
   config.assets.quiet = true
+  config.assets.debug = true
+  config.assets.unknown_asset_fallback = false
 
-  config.action_mailer.default_url_options = { :host => 'localhost', :port => 8080 }
+  config.action_mailer.default_url_options = { :host => 'localhost', :port => 3000 }
 
   # config.logger = Logger.new(Rails.root.join('log', "#{Rails.env}.log"), 3, 5*1024*1024)
   # config.logger.formatter = DreamLogFormatter.new

@@ -1,4 +1,4 @@
-ruby "3.0.6"
+ruby "3.2.2"
 source 'http://rubygems.org'
 
 gem 'rails', '~> 7'
@@ -38,6 +38,7 @@ gem 'mini_magick'
 # gem 'micro_magick'
 
 gem 'prawn'
+gem 'matrix' # required by prawn
 gem 'wicked_pdf'
 gem 'pdfkit'
 gem 'rubyzip', require: 'zip'
@@ -47,9 +48,9 @@ gem 'recaptcha', :require => 'recaptcha/rails'
 gem 'whenever', :require => false
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'jbuilder', '~> 2.0'
+gem 'jbuilder', '~> 2'
 # bundle exec rake doc:rails generates the API under doc/api.
-gem 'sdoc', '~> 0.4.0',          group: :doc
+gem 'sdoc', '~> 2.6',          group: :doc
 
 
 # Use ActiveModel has_secure_password
@@ -69,6 +70,7 @@ group :development do
   gem 'capistrano-bundler', require: false
   gem 'capistrano3-puma', require: false
   gem 'better_errors'
+  gem 'binding_of_caller'
   # gem 'letter_opener'
 end
 

@@ -7,7 +7,7 @@ class ImagesController < ApplicationController
     image_scope = image_scope.where(section: params[:section]) if params.has_key?(:section)
     image_scope = image_scope.where(category: params[:category]) if params.has_key?(:category)
     image_scope = image_scope.where(genre: params[:genre]) if params.has_key?(:genre)
-    
+
     if params.has_key?(:artist) && params.has_key?(:album)
       params[:album] = nil if params[:album] == "null"
       params[:artist] = nil if params[:artist] == ""
@@ -25,7 +25,7 @@ class ImagesController < ApplicationController
         render :partial => 'image_browser' if request.xhr?
         # otherwise, index.html.erb
       end
-      format.json do 
+      format.json do
         if params[:ids_only]
           render :json => @images.map(&:id)
         else
@@ -34,7 +34,7 @@ class ImagesController < ApplicationController
       end
     end
   end
-  
+
   def artists
     image_finder = Image.enabled
     image_finder = image_finder.where(section: params[:section]) if params[:section]
@@ -56,7 +56,7 @@ class ImagesController < ApplicationController
       format.json { render :json => @artists }
     end
   end
-  
+
   def albums
     image_finder = Image.enabled
     image_finder = image_finder.where(section: params[:section]) if params[:section]
@@ -80,13 +80,13 @@ class ImagesController < ApplicationController
       format.json { render :json => @albums }
     end
   end
-  
+
   def slideshow
     respond_to do |format|
       format.html { render(partial:"images/browser/slideshow") }
     end
   end
-  
+
   def manager
     respond_to do |format|
       format.html { render(partial:"images/browser/manage") }
@@ -95,7 +95,7 @@ class ImagesController < ApplicationController
 
   def show
     @image = Image.find(params[:id])
-  
+
     respond_to do |format|
       format.html # show.html.erb
       format.json  { render :json => @image }
@@ -108,22 +108,22 @@ class ImagesController < ApplicationController
       incoming_filename: params[:qqfile],
       uploaded_by: current_user
     }
-    
+
     if params.has_key?(:id)
       @image = Image.find(params[:id])
       @image.update_attributes(image_data.merge(enabled: true))
-    
+
     elsif params.has_key?(:image)
       @image = Image.new(params[:image].merge(image_data))
-      
+
     end
 
     if @image.save
       @image.write(request.body.read)
-      
+
       respond_to do |format|
         format.html { render :text => 'Image was successfully created.' }
-        format.json  { 
+        format.json  {
           render :json => {image_url: @image.url(:thumb), image: @image}.to_json, :status => :created
         }
       end
@@ -157,18 +157,18 @@ class ImagesController < ApplicationController
       end
     end
   end
-  
-  def updatefield    
+
+  def updatefield
     image_finder = Image.enabled
     image_finder = image_finder.where(section: params[:section]) if params.has_key?(:section)
     image_finder = image_finder.where(category: params[:category]) if params.has_key?(:category)
     image_finder = image_finder.where(artist: params[:artist]) if params.has_key?(:artist)
     image_finder = image_finder.where(album: params[:album]) if params.has_key?(:album)
-    
+
     errors = ''
     image_finder.each do |image|
       if params.has_key?(:new_album)
-        if not image.update_attribute(:album, params[:new_album]) 
+        if not image.update_attribute(:album, params[:new_album])
           errors += image.errors
         end
       elsif params.has_key?(:new_artist)
@@ -177,7 +177,7 @@ class ImagesController < ApplicationController
         end
       end
     end
-    
+
     respond_to do |format|
       if errors == ''
         format.html { render :text => 'Images were successfully updated.' }
@@ -200,10 +200,10 @@ class ImagesController < ApplicationController
         format.json  { render :json => @image.errors, :status => :unprocessable_entity }
       end
     end
-    
+
   end
-  
-  
+
+
   def destroy
     @image = Image.find(params[:id])
     @image.destroy
@@ -219,9 +219,9 @@ class ImagesController < ApplicationController
     # image = Image.find params[:id]
     image = Image.where(image_path: "#{params[:year]}/#{params[:month]}/#{params[:filename]}.#{params[:format]}").last
 
-    unless image && File.exists?(image.file_path)
+    unless image && File.exist?(image.file_path)
       Rails.logger.warn("cannot find image!")
-      render(nothing: true, status: 404) and return 
+      render(nothing: true, status: 404) and return
     end
 
     format = params[:format] || image.format
@@ -244,6 +244,6 @@ class ImagesController < ApplicationController
     #   end
     # }
   end
-  
+
 
 end

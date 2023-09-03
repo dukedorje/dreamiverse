@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  before_filter :set_seed_code, :set_client_timezone
+  before_action :set_seed_code, :set_client_timezone
   helper_method :current_user, :page_is_mine?, :is_mobile?
   protect_from_forgery with: :exception
   # after_filter :set_message

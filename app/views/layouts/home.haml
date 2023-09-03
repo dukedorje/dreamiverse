@@ -11,7 +11,7 @@
     %link{rel: 'image_src', href: "http://dreamcatcher.net/images/logos/dreamcatcher-fb.jpg"}
 
     = stylesheet_link_tag 'application', media: 'all'
-    = javascript_include_tag 'application'
+    -# = javascript_include_tag 'application'
 
     -#= include_javascripts :vendor, :jmvc_framework, :jmvc_resources, :jmvc_application, :shared, :home
     = yield :head
@@ -27,7 +27,7 @@
     #home{class: current_user.blank? ? 'public' : ''}
       = yield
 
-    = render :partial => "layouts/chrome_frame"
+    -# = render :partial => "layouts/chrome_frame"
 
     - unless current_user.blank?
       / META MENU - USER

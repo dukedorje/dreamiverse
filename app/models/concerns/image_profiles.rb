@@ -40,16 +40,16 @@ module ImageProfiles
 
   # Invoked if passed a single descriptor consisting of the dimensions, eg: 64x64
   def resize(dimensions)
-    return if File.exists? file_path(dimensions)
+    return if File.exist? file_path(dimensions)
     # img = magick_image
     # img.resize dimensions
     # img.write path(dimensions) # dimensions is the descriptor.
   end
 
   ### profiles ###
-  #     :medium, 
-  #     :header, :stream_header, :dreamfield_header, 
-  #     :avatar_main, :avatar_medium, :avatar, 
+  #     :medium,
+  #     :header, :stream_header, :dreamfield_header,
+  #     :avatar_main, :avatar_medium, :avatar,
   #     :thumb,
   #     :bedsheet, :bedsheet_small,
   #     :tag, :facebook, :bookcover
@@ -58,13 +58,13 @@ module ImageProfiles
     # options[:format] = "jpg" unless Mime::Type.lookup_by_extension(options[:format] || self.format)
     generate_profile(profile, options) unless profile_generated?(profile, options)
   end
-  
+
   def profile_generated?(profile, options={})
     raise "Profile #{profile} does not exist." unless profiles.include?(profile)
 
-    File.exists?(file_path(profile, options))
+    File.exist?(file_path(profile, options))
   end
-  
+
   # def profile_magick_image(profile, options={})
   #   generate_profile(profile, options) unless profile_generated?(profile, options)
   #   magick_image(profile, options)
@@ -73,12 +73,12 @@ module ImageProfiles
 
   # def convert(img, new_format=nil, quality=nil)
   #   img.quality quality if quality
-    
+
   #   img.format new_format.to_s if new_format && self.format != new_format.to_s
   # end
 
   ########## PROFILES #############
-  
+
 
   # def dreamfield_header(options={})
   #   img = profile_magick_image(:stream_header)
@@ -86,25 +86,25 @@ module ImageProfiles
   #   img.crop "200x+80+0"
   #   img.write(path('dreamfield_header'))
   # end
-  
+
   # def thumb(options)
   #   # img.thumbnail # => Faster but no pixel averaging.
   #   size = (options[:size] || 128).to_i
   #   img = magick_image
-    
+
   #   convert(img, options[:format])
   #   shave(img, size, size)
   #   # img.repage
   #   img.write(path('thumb', options))
   # end
-  
-  
+
+
   # def avatar_medium(options)
   #   img = profile_magick_image(:avatar_main)
   #   img.resize "24%"
   #   img.write(path(:avatar_medium))
   # end
-  
+
   # Make sure you do not ask for an avatar > 200x200
   # def avatar(options)
   #   if size = options[:size]
@@ -125,7 +125,7 @@ module ImageProfiles
   #   img.resize '2048<' # only if both dimensions exceed
   #   img.write(path(:bedsheet, options))
   # end
-  
+
   # def bedsheet_small(options)
   #   img = magick_image
   #   convert(img, options[:format], 50)
@@ -138,18 +138,18 @@ module ImageProfiles
   #   img.shave(43, 32)
   #   img.write(path(:tag))
   # end
-  
+
   # def facebook(options={})
   #   img = profile_magick_image(:thumb, :size => 256)
   #   img.write(path(:facebook))
   # end
-  
+
   # 170x248
   # def bookcover(options={})
   #   img = magick_image
 
   #   shave(img, 170, 248)
-    
+
   #   img.write(path(:bookcover))
   # end
 end

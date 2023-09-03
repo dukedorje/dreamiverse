@@ -1,5 +1,3 @@
-require 'open-uri'
-
 module ImageFileManager
   extend ActiveSupport::Concern
 
@@ -10,7 +8,7 @@ module ImageFileManager
   # i copy it into the proper place
   # and return the path for storage in the db
   def intake_file(src_file)
-    raise ImageException.new("Not a file") if !File.file?(src_file) 
+    raise ImageException.new("Not a file") if !File.file?(src_file)
 
     # raise ImageException.new("Not an image file") if Magick::Image::read(src_file).blank?
 
@@ -34,7 +32,7 @@ module ImageFileManager
     self.intake_file(src_file)
 
     self.save!
-    
+
   end
   # generate a path for a file based on its created_at,
   # postfixing numbers to avoid name collisions if necessary.
@@ -45,7 +43,7 @@ module ImageFileManager
     while File.file?(File.join Rails.public_path, UPLOAD_DIR, path) do # if filename collision
       postfix += 1
       # myfile-001.png
-      path = File.join File.dirname(path), 
+      path = File.join File.dirname(path),
                     File.basename(src_file, ".*")+("-%03d" % postfix)+File.extname(src_file)
     end
     return path
@@ -60,7 +58,9 @@ module ImageFileManager
   end
 
   def url(descriptor=nil, options={})
-    URI.escape relative_path(descriptor, options)
+    # TODO: figure out how to escape characters without escaping the /
+    # CGI.escape relative_path(descriptor, options)
+    relative_path(descriptor, options)
   end
 
   # Returns the relative path from the public directory.
@@ -69,7 +69,7 @@ module ImageFileManager
 
     '/' + File.join( base_path, created_at.year.to_s, created_at.month.to_s, filename(descriptor, options) )
   end
-  
+
   def filename(descriptor=nil, options={})
     filename = File.basename( self.image_path, ".*" )
     filename += "-#{descriptor}" if descriptor
@@ -115,7 +115,7 @@ module ImageFileManager
 
   def delete_all_files!
     if File.exists?(self.path)
-      File.delete(self.path) 
+      File.delete(self.path)
       Rails.logger.info "Deleted #{self.path}."
     else
       Rails.logger.info "Could not find file: #{self.path}"
