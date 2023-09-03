@@ -13,3 +13,5 @@ public/imagebank-cache/*
 #public/compiled
 config/initializers/dump.rdb
 config/database.yml
+
+/config/master.key
