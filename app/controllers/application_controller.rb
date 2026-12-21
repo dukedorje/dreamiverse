@@ -24,8 +24,11 @@ class ApplicationController < ActionController::Base
     request.path == '/entries/new'
   end
 
+  # One view per page per address per day counts toward starlight. The cache
+  # remembers it for that day; nothing about the visit is stored in the database.
   def unique_hit?
-    Hit.unique? request.fullpath, request.remote_ip, current_user
+    key = "hit:" + Digest::SHA1.hexdigest("#{request.remote_ip} #{request.fullpath}")
+    Rails.cache.write(key, true, unless_exist: true, expires_in: 24.hours)
   end
 
   def hit(starlit_entity)

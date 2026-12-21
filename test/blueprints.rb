@@ -17,12 +17,6 @@ Entry.blueprint do
   skip_auto_tags { true }
 end
 
-Hit.blueprint do
-  user
-  ip_address { random_ip }
-  url_path { '/dreams/123' }
-end
-
 Starlight.blueprint do
   value { rand 1000 }
   entity { Dream.make }

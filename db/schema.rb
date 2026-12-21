@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_02_222558) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_21_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -114,15 +114,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_02_222558) do
     t.integer "user_id"
     t.integer "following_id"
     t.index ["user_id", "following_id"], name: "index_follows_on_user_id_and_following_id", unique: true
-  end
-
-  create_table "hits", force: :cascade do |t|
-    t.integer "user_id"
-    t.string "ip_address", limit: 15
-    t.string "url_path", limit: 255
-    t.datetime "created_at", precision: nil
-    t.datetime "updated_at", precision: nil
-    t.index ["url_path", "ip_address"], name: "index_hits_on_url_path_and_ip_address"
   end
 
   create_table "images", force: :cascade do |t|
